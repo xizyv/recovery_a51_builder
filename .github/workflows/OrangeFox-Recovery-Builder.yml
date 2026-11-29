@@ -103,9 +103,13 @@ jobs:
           test -f "$DEVICE_PATH/device.mk"
           test -f "$DEVICE_PATH/vendorsetup.sh"
 
-          test -f "$DEVICE_PATH/prebuilts/zImage"
+          test -f "$DEVICE_PATH/prebuilts/Image"
           test -f "$DEVICE_PATH/prebuilts/dtbo.img"
+          test -f "$DEVICE_PATH/prebuilts/dtb/exynos9611.dtb"
 
+          DTB_COUNT=$(find "$DEVICE_PATH/prebuilts/dtb" -maxdepth 1 -type f -name '*.dtb' | wc -l)
+          test "$DTB_COUNT" -eq 1
+          
           echo "Device tree files found."
 
           grep -q 'twrp_a51.mk' "$DEVICE_PATH/AndroidProducts.mk"
